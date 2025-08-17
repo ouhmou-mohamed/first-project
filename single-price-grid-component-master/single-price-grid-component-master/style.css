@@ -1,0 +1,142 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --Teal-500: hsl(179, 62%, 43%);
+    --Green-400: hsl(71, 73%, 54%);
+    --Teal-100: hsl(204, 43%, 93%);
+    --Gray-500: hsl(218, 22%, 67%);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap');
+
+body {
+    font-size: 16px;
+    font-family: "Karla", sans-serif; /*400 700*/
+    background-color: var(--Teal-100);
+}
+
+.container {
+    max-width: 750px;
+    margin: 70px auto;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(2,auto);
+    grid-template-areas: "one one" "two three";
+    border-radius: 7px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.item-1 {
+    grid-area: one;
+    background-color: white;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+}
+
+.item-2 {
+    grid-area: two;
+    background-color: var(--Teal-500);
+    border-bottom-left-radius: 7px;
+}
+
+.item-3 {
+    grid-area: three;
+    background-color: var(--Teal-500);
+    opacity: .7;
+    border-bottom-right-radius: 7px;
+    padding-bottom: 30px;
+}
+
+.item-1 .title {
+    padding: 30px 0 20px 25px;
+    color: var(--Teal-500);
+    font-weight: 700;
+}
+
+.item-1 .sub-title {
+    padding: 0 0 25px 25px;
+    font-weight: 700;
+    color: var(--Green-400);
+}
+
+.item-1 .description {
+    padding: 0 160px 30px 25px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--Gray-500);
+}
+
+.item-2 .title-2 {
+    padding: 30px 0 20px 25px;
+    color: var(--Teal-100);
+    font-weight: 400;
+}
+
+.item-2 .price {
+    display: flex;
+    align-items: center;
+    padding: 0 0 25px 25px;
+    color: var(--Teal-100);
+}
+
+span {
+    padding-left: 13px;
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--Teal-100);
+    opacity: .8;
+}
+
+.item-2 .sub-title-2 {
+    color: var(--Teal-100);
+    padding: 0 0 25px 25px;
+    font-weight: 400;
+}
+
+.item-2 .btn {
+    background-color: var(--Green-400);
+    color: var(--Teal-100);
+    border: none;
+    margin-left: 25px;
+    font-weight: 700;
+    padding: 16px 100px;
+    cursor: pointer;
+    border-radius: 6px;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+}
+
+.item-3 .title-3 {
+    padding: 30px 0 20px 25px;
+    color: var(--Teal-100);
+    font-weight: 400;
+}
+
+ul {
+    list-style: none;
+    padding-left: 25px;
+    line-height: 1.5;
+    color: var(--Teal-100);
+    opacity: .8;
+}
+
+@media (max-width:425px) {
+    .container {
+        margin: 40px 25px;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3,auto);
+        grid-template-areas: "one" "two" "three";
+    }
+
+    .item-2 {
+        border-radius: 0;
+        padding-bottom: 25px;
+    }
+
+    .item-3 {
+        border-bottom-left-radius: 6px;
+    }
+}
